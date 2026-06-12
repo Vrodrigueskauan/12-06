@@ -1,0 +1,391 @@
+/* ============================================================
+   Home.css — Carta + Contador + Pedido de Casamento
+   Paleta: Rosa #FFB6C1 · Vinho #8B1E3F · Dourado #D4AF37
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --rosa:      #FFB6C1;
+  --rosa-mid:  #F4829A;
+  --vinho:     #8B1E3F;
+  --vinho-dk:  #5C0F27;
+  --dourado:   #D4AF37;
+  --ouro-lt:   #F0D060;
+  --branco:    #FFFFFF;
+  --creme:     #FFF5F7;
+  --txt:       #3a1220;
+  --serif:     'Georgia', 'Times New Roman', serif;
+  --sans:      -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --r:         16px;
+  --sh:        0 8px 40px rgba(139,30,63,.18);
+  --sh-sm:     0 4px 20px rgba(139,30,63,.12);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  background: var(--creme);
+  color: var(--txt);
+  overflow-x: hidden;
+}
+
+/* ── Corações de fundo ── */
+.bg-hearts {
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 0; overflow: hidden;
+}
+.bg-heart {
+  position: absolute; bottom: -20px;
+  color: var(--vinho);
+  animation: floatUp linear infinite;
+  animation-duration: 9s;
+  user-select: none;
+}
+@keyframes floatUp {
+  from { transform: translateY(0) rotate(0deg); opacity: inherit; }
+  to   { transform: translateY(-105vh) rotate(25deg); opacity: 0; }
+}
+
+/* ── Wrapper de página ── */
+.page { position: relative; min-height: 100vh; }
+
+/* ── Seções ── */
+.sec {
+  position: relative; z-index: 1;
+  padding: 90px 24px 80px;
+}
+.sec-dark {
+  background: linear-gradient(160deg, var(--vinho-dk) 0%, var(--vinho) 55%, #c43060 100%);
+}
+.sec-proposal {
+  background: linear-gradient(180deg, #fce8ee 0%, #fff0f4 100%);
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+}
+
+/* ── Cabeçalho de seção ── */
+.sec-head {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 52px;
+}
+.tag {
+  display: inline-block;
+  font-size: .72rem; font-weight: 700;
+  letter-spacing: .15em; text-transform: uppercase;
+  color: var(--dourado);
+  background: rgba(212,175,55,.12);
+  border: 1px solid rgba(212,175,55,.3);
+  border-radius: 99px;
+  padding: 4px 14px; margin-bottom: 16px;
+}
+.tag-gold {
+  color: var(--ouro-lt);
+  background: rgba(255,255,255,.1);
+  border-color: rgba(255,255,255,.2);
+}
+.sec-title {
+  font-family: var(--serif);
+  font-size: clamp(2rem,5vw,3.2rem);
+  color: var(--vinho);
+  font-weight: 700; line-height: 1.2;
+  letter-spacing: -.02em;
+  margin-bottom: 14px;
+}
+.sec-title.light { color: #fff; }
+.proposal-title  { font-size: clamp(2.4rem,6vw,4rem); }
+.sec-sub {
+  font-size: 1rem; line-height: 1.7;
+  color: #8a4060; max-width: 480px; margin: 0 auto;
+}
+.sec-sub.light { color: rgba(255,255,255,.7); }
+
+/* ============================================================
+   CARTA
+   ============================================================ */
+.letter-wrap {
+  max-width: 520px; margin: 0 auto;
+  display: flex; justify-content: center;
+}
+
+/* Envelope */
+.envelope {
+  width: 100%; background: var(--branco);
+  border-radius: 20px; box-shadow: var(--sh);
+  border: 1px solid rgba(139,30,63,.1);
+  overflow: hidden;
+}
+.env-flap {
+  width: 100%; height: 110px;
+  background: linear-gradient(135deg, var(--rosa) 0%, var(--rosa-mid) 100%);
+  clip-path: polygon(0 0, 50% 100%, 100% 0);
+}
+.env-body {
+  padding: 28px 36px 36px;
+  text-align: center;
+  background: linear-gradient(180deg,#fff5f8 0%,#fff 100%);
+}
+.env-icon    { display:block; font-size:3.2rem; margin-bottom:12px; }
+.env-title   { font-family:var(--serif); font-size:1.25rem; color:var(--vinho); font-weight:700; margin-bottom:6px; }
+.env-hint    { font-size:.85rem; color:#b06080; font-style:italic; margin-bottom:26px; }
+
+/* Carta aberta */
+.letter-paper {
+  width: 100%;
+  background: #fffaf8;
+  border-radius: 20px;
+  padding: 44px 40px;
+  box-shadow: 0 2px 0 #e8c8d0, 0 4px 0 #f0d0d8, var(--sh);
+  border: 1px solid rgba(139,30,63,.08);
+  background-image: repeating-linear-gradient(
+    transparent, transparent 27px, rgba(139,30,63,.04) 28px
+  );
+  background-size: 100% 28px;
+}
+.letter-deco {
+  text-align: center; font-size:.95rem;
+  color: var(--vinho); letter-spacing:.3em;
+  opacity:.65; margin-bottom:20px;
+}
+.letter-body {
+  font-family: var(--serif);
+  font-size: .98rem; line-height: 2;
+  color: #4a1830; white-space: pre-wrap;
+  font-style: italic; min-height: 160px;
+}
+
+/* Botões */
+.btn-primary {
+  display: inline-flex; align-items: center; gap:8px;
+  background: linear-gradient(135deg, var(--vinho), var(--vinho-dk));
+  color: #fff; border: none; border-radius: 50px;
+  padding: 14px 32px; font-size: 1rem; font-weight: 700;
+  letter-spacing: .04em; cursor: pointer;
+  box-shadow: 0 4px 20px rgba(139,30,63,.35);
+  transition: box-shadow .3s;
+}
+.btn-primary:hover { box-shadow: 0 6px 28px rgba(139,30,63,.5); }
+
+.btn-ghost {
+  display: block; margin: 20px auto 0;
+  background: transparent; color: #b06080;
+  border: 1px solid rgba(139,30,63,.25);
+  border-radius: 50px; padding: 9px 22px;
+  font-size: .82rem; cursor: pointer;
+  transition: background .25s;
+}
+.btn-ghost:hover { background: rgba(139,30,63,.06); }
+
+/* ============================================================
+   CONTADOR
+   ============================================================ */
+.counter-grid {
+  max-width: 860px; margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+}
+.counter-card {
+  background: rgba(255,255,255,.1);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: var(--r);
+  padding: 28px 12px; text-align: center;
+  cursor: default;
+}
+.counter-val {
+  display: block;
+  font-family: var(--serif);
+  font-size: clamp(2.2rem,5vw,3.6rem);
+  font-weight: 700; color: #fff;
+  line-height: 1; margin-bottom: 8px;
+  text-shadow: 0 0 16px rgba(255,255,255,.25);
+}
+.counter-lbl {
+  display: block;
+  font-size: .7rem; font-weight: 700;
+  letter-spacing: .13em; text-transform: uppercase;
+  color: var(--ouro-lt); opacity: .85;
+}
+.counter-note {
+  text-align: center;
+  color: rgba(255,255,255,.65);
+  font-family: var(--serif);
+  font-size: 1.1rem; font-style: italic;
+  margin-top: 44px;
+}
+
+/* ============================================================
+   PEDIDO DE CASAMENTO
+   ============================================================ */
+.ring-wrap {
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 0 48px;
+  width: 120px; height: 120px;
+}
+.ring-emoji {
+  font-size: 72px; z-index: 1; position: relative;
+  filter: drop-shadow(0 4px 16px rgba(212,175,55,.45));
+}
+.ring-glow {
+  position: absolute; inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212,175,55,.5) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.proposal-btns {
+  display: flex; align-items: center;
+  justify-content: center; gap: 20px;
+  flex-wrap: wrap;
+  position: relative;
+}
+
+/* Botão SIM */
+.btn-yes {
+  background: linear-gradient(135deg, var(--vinho), var(--rosa-mid));
+  color: #fff; border: none; border-radius: 50px;
+  padding: 18px 48px; font-size: 1.25rem; font-weight: 800;
+  letter-spacing: .04em; cursor: pointer;
+  box-shadow: 0 6px 28px rgba(139,30,63,.4);
+  transition: box-shadow .3s;
+}
+.btn-yes:hover { box-shadow: 0 8px 36px rgba(139,30,63,.55); }
+
+/* Botão NÃO — posição fixed quando fugindo */
+.btn-no {
+  background: #f0e8ec;
+  color: #a06070; border: 1.5px solid rgba(139,30,63,.2);
+  border-radius: 50px;
+  padding: 14px 32px; font-size: 1rem; font-weight: 600;
+  cursor: pointer;
+  transition: background .2s;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.btn-no:hover { background: #e8d8de; }
+
+/* ============================================================
+   MODAL
+   ============================================================ */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.75);
+  backdrop-filter: blur(10px);
+  z-index: 9000;
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+}
+.confetti {
+  position: fixed; top: 0;
+  pointer-events: none; z-index: 9100;
+  user-select: none;
+}
+.modal-box {
+  background: linear-gradient(160deg,#fff5f8 0%,#fff 100%);
+  border-radius: 28px;
+  padding: 52px 44px 44px;
+  text-align: center;
+  max-width: 440px; width: 100%;
+  box-shadow: 0 24px 80px rgba(0,0,0,.4);
+  border: 1px solid rgba(139,30,63,.1);
+}
+.modal-icon  { font-size: 72px; display:block; margin-bottom:20px; }
+.modal-title {
+  font-family: var(--serif);
+  font-size: clamp(1.8rem,5vw,2.6rem);
+  color: var(--vinho); font-weight: 800;
+  margin-bottom: 16px; line-height: 1.25;
+}
+.modal-sub {
+  font-size: 1rem; line-height: 1.75;
+  color: #7a3050; margin-bottom: 24px;
+}
+.modal-hearts-row {
+  font-size: 1.1rem; letter-spacing: .4em;
+  color: var(--rosa-mid); margin-bottom: 28px;
+  opacity: .8;
+}
+
+
+.modal-icon img{
+    max-width: 150px;
+}
+
+
+.letter-paper img{
+     max-width: 180px;
+     border: #5C0F27 2px solid;
+     border-radius: 5px;
+     box-shadow: -3px 1px 5px #5c0f2779;
+}
+
+
+.music-btn {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, var(--vinho), var(--vinho-dk));
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  padding: 12px 20px;
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  cursor: pointer;
+  box-shadow: 0 4px 24px rgba(139,30,63,.45);
+  transition: box-shadow .3s;
+}
+.music-btn:hover {
+  box-shadow: 0 6px 32px rgba(139,30,63,.6);
+}
+ 
+/* Ondas animadas enquanto toca */
+.music-wave {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 16px;
+}
+.music-wave span {
+  display: block;
+  width: 3px;
+  background: var(--rosa);
+  border-radius: 2px;
+  animation: wave .8s ease-in-out infinite alternate;
+}
+.music-wave span:nth-child(1) { height:  5px; animation-delay: 0s;    }
+.music-wave span:nth-child(2) { height: 13px; animation-delay: .15s;  }
+.music-wave span:nth-child(3) { height:  8px; animation-delay: .30s;  }
+.music-wave span:nth-child(4) { height: 12px; animation-delay: .45s;  }
+ 
+@keyframes wave {
+  from { transform: scaleY(.35); }
+  to   { transform: scaleY(1);   }
+}
+
+/* ============================================================
+   RESPONSIVO — MOBILE
+   ============================================================ */
+@media (max-width: 640px) {
+  .counter-grid { grid-template-columns: repeat(2,1fr); }
+  .letter-paper { padding: 32px 22px; }
+  .modal-box { padding: 40px 24px 32px; }
+}
+@media (max-width: 400px) {
+  .counter-grid { grid-template-columns: repeat(2,1fr); gap:12px; }
+  .proposal-title { font-size: 2.2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-heart { animation: none; }
+}
